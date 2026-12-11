@@ -176,6 +176,7 @@ main { flex: 1; }
 /* Vertical scrolling advances the horizontal carousel. */
 .scroll-story.band { display: block; padding: var(--header-height) 0 0; }
 .scroll-carousel { position: relative; }
+.scroll-carousel[data-side-navigation="true"] { cursor: pointer; }
 .carousel-sticky {
   position: sticky;
   top: var(--header-height);
@@ -233,6 +234,8 @@ main { flex: 1; }
   opacity: calc((1 - var(--card-focus, 1)) * .76);
   pointer-events: none;
 }
+.carousel-side-select { position: absolute; inset: 0; z-index: 2; padding: 0; border: 0; border-radius: 1.25rem; background: transparent; cursor: pointer; }
+.carousel-side-select:focus-visible { outline-offset: 4px; }
 .photo-credit { display: inline-block; margin-top: 1rem; color: var(--muted); font-size: .9375rem; text-decoration: underline; text-underline-offset: .2em; }
 .avatar { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #fff0f3; color: var(--deep-red); font-weight: 700; }
 .review-topic { display: block; font-size: 1rem; color: var(--muted); }

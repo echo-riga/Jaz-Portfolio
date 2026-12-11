@@ -204,8 +204,22 @@ export default function ScrollStages({ intro, children, label, className = '', r
     navigate.current(index);
   }
 
+  function sideDirection(event) {
+    if (isStatic || !(event.target instanceof Element) ||
+        event.target.closest('a, button, input, textarea, select, dialog, .carousel-heading, .carousel-controls')) return 0;
+    const centered = track.current?.querySelector('[aria-current="true"] .carousel-content');
+    if (!centered) return 0;
+    const bounds = centered.getBoundingClientRect();
+    if (event.clientX < bounds.left && active > 0) return -1;
+    if (event.clientX > bounds.right && active < slides.length - 1) return 1;
+    return 0;
+  }
+
   return (
-    <div className={`scroll-carousel ${className}`} ref={container} role="region" aria-label={label} aria-roledescription="carousel" tabIndex={0}>
+    <div className={`scroll-carousel ${className}`} ref={container} role="region" aria-label={label} aria-roledescription="carousel" tabIndex={0}
+      onClick={event => { const direction = sideDirection(event); if (direction) goTo(active + direction); }}
+      onPointerMove={event => { container.current.dataset.sideNavigation = sideDirection(event) ? 'true' : 'false'; }}
+      onPointerLeave={() => { container.current.dataset.sideNavigation = 'false'; }}>
       <div className="carousel-sticky" ref={viewport}>
         <div className="wrap carousel-heading">{intro}</div>
         <div className="carousel-window">
@@ -214,6 +228,18 @@ export default function ScrollStages({ intro, children, label, className = '', r
               <div className="carousel-slide" key={slide.key ?? index} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${slides.length}`} aria-current={index === active ? 'true' : undefined}
                 style={cardPresentation(index)}>
                 <div className="carousel-content" inert={index !== active && !isStatic ? true : undefined}>{slide}</div>
+                {!isStatic && Math.abs(index - active) === 1 && (
+                  <button
+                    type="button"
+                    className="carousel-side-select"
+                    aria-label={`Show ${index < active ? 'previous' : 'next'} plan: ${slide.props['aria-label'] ?? `slide ${index + 1}`}`}
+                    onClick={event => {
+                      const usedKeyboard = event.detail === 0;
+                      goTo(index);
+                      if (usedKeyboard) container.current.focus({ preventScroll: true });
+                    }}
+                  />
+                )}
               </div>
             ))}
           </div>
