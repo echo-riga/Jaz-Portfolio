@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useLayoutEffect, useRef } from 'react';
 
@@ -15,6 +15,8 @@ export default function Template({ children }) {
 
     const home = node.querySelector('.hero');
     const animations = [];
+    let revealObserver = null;
+    const pendingReveals = new Map();
     let disposed = false;
     if (home && homeRevealPlayed) return;
 
@@ -40,8 +42,60 @@ export default function Template({ children }) {
       });
     } else {
       // Fade existing content in place so sticky and 3D carousel geometry stays intact.
-      node.querySelectorAll('.section-layout, .carousel-heading, .carousel-window, .carousel-controls, .about-layout > h1, .about-overview, .contact-introduction, .contact-form, .services-heading, .service-feature:first-child, .stories-heading, .stories-grid, .careers-opening').forEach(element => reveal(element));
+      node.querySelectorAll('.carousel-heading, .carousel-window, .carousel-controls, .services-heading, .stories-heading, .careers-opening > h1').forEach(element => reveal(element));
     }
+
+    function showContent(section) {
+      const pending = pendingReveals.get(section);
+      if (!pending) return;
+      pending.forEach(animation => animation.play());
+      pendingReveals.delete(section);
+      revealObserver?.unobserve(section);
+    }
+
+    // Reveal content after it reaches the lower third of the viewport.
+    if ('IntersectionObserver' in window) {
+      revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => { if (entry.isIntersecting) showContent(entry.target); });
+      }, { threshold: 0, rootMargin: '0px 0px -35% 0px' });
+      node.querySelectorAll('.service-feature').forEach((section, index) => {
+        const pending = [];
+        section.querySelectorAll('.service-photo, .service-feature-copy').forEach((element, part) => {
+          const direction = (index % 2 === 0 ? 1 : -1) * (part === 0 ? -1 : 1);
+          const animation = element.animate([
+            { opacity: 0, transform: `translateX(${direction * 40}px)` },
+            { opacity: 1, transform: 'translateX(0)' },
+          ], { duration: 650, delay: part * 90, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' });
+          animation.pause();
+          animations.push(animation);
+          pending.push(animation);
+          animation.finished.then(() => animation.cancel()).catch(() => {});
+        });
+        const trigger = section.querySelector('.service-photo');
+        pendingReveals.set(trigger, pending);
+        revealObserver.observe(trigger);
+      });
+      node.querySelectorAll('.about-introduction, .about-milestones, .about-quote, .about-section, .story-review, .careers-introduction, .career-conversation, .career-requirements > section, .career-gallery, .career-footer, .contact-introduction, .contact-form').forEach((element, index) => {
+        const animation = element.animate([
+          { opacity: 0, transform: `translateX(${index % 2 === 0 ? 32 : -32}px)` },
+          { opacity: 1, transform: 'translateX(0)' },
+        ], { duration: 650, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' });
+        animation.pause();
+        animations.push(animation);
+        animation.finished.then(() => animation.cancel()).catch(() => {});
+        pendingReveals.set(element, [animation]);
+        revealObserver.observe(element);
+      });
+    }
+
+    function onFocus(event) {
+      const section = event.target.closest('.service-feature');
+      if (section) showContent(section.querySelector('.service-photo'));
+      for (const trigger of pendingReveals.keys()) {
+        if (trigger.contains(event.target)) showContent(trigger);
+      }
+    }
+    node.addEventListener('focusin', onFocus);
 
     // Only count an opening that actually completed, not an interrupted render.
     if (home) {
@@ -52,12 +106,15 @@ export default function Template({ children }) {
     }
 
     function stop() {
+      revealObserver?.disconnect();
+      pendingReveals.clear();
       animations.forEach(animation => animation.cancel());
     }
     motion.addEventListener('change', stop);
     return () => {
       disposed = true;
       stop();
+      node.removeEventListener('focusin', onFocus);
       motion.removeEventListener('change', stop);
     };
   }, []);
