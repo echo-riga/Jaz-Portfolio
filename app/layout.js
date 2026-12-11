@@ -1,6 +1,7 @@
 import Navigation from './navigation';
 import SmoothScroll from './smooth-scroll';
 import SocialRail from './social-rail';
+import '@radix-ui/themes/styles.css';
 import './globals.css';
 
 export const metadata = {

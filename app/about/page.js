@@ -10,6 +10,7 @@ export default function AboutPage() {
         <div className="about-overview">
           <div className="about-introduction">
             <h1 id="about-title">About Me</h1>
+            {advisorProfile.isSample && <p className="about-sample-note">Sample profile: figures, background, and recognition shown are for demonstration.</p>}
             <p className="about-profile-role"><span>Isabel Reyes · Financial advisor</span></p>
             <div className="about-copy">
               <p>I help families, OFWs, and professionals understand their options and prepare for the people and goals that matter most.</p>

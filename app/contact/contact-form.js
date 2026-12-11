@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Button, Select, TextArea, TextField, Theme } from '@radix-ui/themes';
 import { contactEmail } from './contact-config';
 
 export default function ContactForm({ selectedPlan = '', inquiryTopic = '', planNames }) {
@@ -16,7 +17,7 @@ export default function ContactForm({ selectedPlan = '', inquiryTopic = '', plan
       `Name: ${fields.get('name').trim()}`,
       `Email: ${fields.get('email').trim()}`,
       `Phone: ${fields.get('phone').trim() || 'Not provided'}`,
-      `Plan: ${fields.get('plan') || 'General inquiry'}`,
+      `Plan: ${fields.get('plan') === 'general' ? 'General inquiry' : fields.get('plan') || 'General inquiry'}`,
       '',
       fields.get('message').trim(),
     ].join('\n');
@@ -26,44 +27,49 @@ export default function ContactForm({ selectedPlan = '', inquiryTopic = '', plan
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit} aria-labelledby="contact-form-title">
+    <Theme asChild accentColor="crimson" radius="medium" appearance="light">
+    <form className="contact-form contact-controls" onSubmit={handleSubmit} aria-labelledby="contact-form-title">
       <h2 id="contact-form-title">Let’s start a conversation.</h2>
       <div className="contact-field-pair">
         <div className="contact-field">
           <label htmlFor="contact-name">Full name <span aria-hidden="true">*</span></label>
-          <input id="contact-name" name="name" type="text" autoComplete="name" placeholder="Your full name" required maxLength={100} pattern=".*\S.*" />
+          <TextField.Root size="3" id="contact-name" name="name" type="text" autoComplete="name" placeholder="Your full name" required maxLength={100} pattern=".*\S.*" />
         </div>
         <div className="contact-field">
           <label htmlFor="contact-email">Email address <span aria-hidden="true">*</span></label>
-          <input id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} />
+          <TextField.Root size="3" id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} />
         </div>
       </div>
       <div className="contact-field-pair">
         <div className="contact-field">
-          <label htmlFor="contact-phone">Phone number <span className="contact-optional">Optional</span></label>
-          <input id="contact-phone" name="phone" type="tel" autoComplete="tel" placeholder="Your contact number" maxLength={30} />
+          <label htmlFor="contact-phone">Phone number</label>
+          <TextField.Root size="3" id="contact-phone" name="phone" type="tel" autoComplete="tel" placeholder="Your contact number" maxLength={30} />
         </div>
         <div className="contact-field">
-          <label htmlFor="contact-plan">Plan of interest <span className="contact-optional">Optional</span></label>
-          <select id="contact-plan" name="plan" defaultValue={selectedPlan}>
-            <option value="">General inquiry</option>
-            {planNames.map(name => <option value={name} key={name}>{name}</option>)}
-          </select>
+          <label htmlFor="contact-plan">Plan of interest</label>
+          <Select.Root name="plan" size="3" defaultValue={selectedPlan || 'general'}>
+            <Select.Trigger id="contact-plan" className="contact-select" aria-label="Plan of interest" />
+            <Select.Content position="popper" className="contact-select-menu">
+              <Select.Item value="general">General inquiry</Select.Item>
+              {planNames.map(name => <Select.Item value={name} key={name}>{name}</Select.Item>)}
+            </Select.Content>
+          </Select.Root>
         </div>
       </div>
       <div className="contact-field">
         <label htmlFor="contact-subject">Subject <span aria-hidden="true">*</span></label>
-        <input id="contact-subject" name="subject" type="text" placeholder="What would you like to discuss?" defaultValue={topic ? `Inquiry about ${topic}` : ''} required maxLength={160} pattern=".*\S.*" />
+        <TextField.Root size="3" id="contact-subject" name="subject" type="text" placeholder="What would you like to discuss?" defaultValue={topic ? `Inquiry about ${topic}` : ''} required maxLength={160} pattern=".*\S.*" />
       </div>
       <div className="contact-field">
         <div className="contact-message-label"><label htmlFor="contact-message">Message <span aria-hidden="true">*</span></label><span id="message-count">{message.length.toLocaleString()} / 2,000</span></div>
-        <textarea id="contact-message" name="message" rows={5} placeholder="Tell me about your question, your goals, or the plan you’d like to understand." value={message} onChange={event => setMessage(event.target.value)} required maxLength={2000} aria-describedby="message-count" />
+        <TextArea size="3" id="contact-message" name="message" rows={5} placeholder="Tell me about your question, your goals, or the plan you’d like to understand." value={message} onChange={event => setMessage(event.target.value)} required maxLength={2000} aria-describedby="message-count" />
       </div>
       <div className="contact-form-footer">
-        <button className="button" type="submit" disabled={!contactEmail || !message.trim()}>Prepare email inquiry <span aria-hidden="true">↗</span></button>
+        <Button size="3" className="button" type="submit" disabled={!contactEmail || !message.trim()}>Prepare email inquiry <span aria-hidden="true">↗</span></Button>
         <p className="contact-form-note">{contactEmail ? 'Opens your email app with your message ready to review and send.' : 'This form is being set up. Please use the direct contact link for now.'}</p>
       </div>
       {status && <p className="contact-form-status" role="status">{status}</p>}
     </form>
+    </Theme>
   );
 }

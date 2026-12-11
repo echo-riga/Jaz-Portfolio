@@ -340,6 +340,7 @@ main { flex: 1; }
 }
 .about-introduction { max-width: 39rem; }
 .about-profile-role { margin-top: 1.5rem; color: var(--red); font-size: 1rem; font-weight: 600; }
+.about-sample-note { margin-top: 1rem; padding: .75rem 1rem; border-left: 2px solid var(--red); background: #fff6f7; color: var(--muted); font-size: .8125rem; line-height: 1.6; }
 .about-copy { margin-top: 2rem; color: var(--muted); }
 .about-copy > p + p { margin-top: 1.25rem; }
 .about-introduction > .text-link { margin-top: 2rem; font-size: 1.0625rem; }
@@ -470,11 +471,8 @@ main { flex: 1; }
 .contact-field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .contact-field { display: grid; gap: .6rem; min-width: 0; }
 .contact-field label { color: var(--ink); font-size: .9375rem; font-weight: 650; }
-.contact-field label > span:not(.contact-optional) { color: var(--red); }
-.contact-optional { margin-left: .35rem; color: var(--muted); font-size: .75rem; font-weight: 400; }
-.contact-field :is(input, select, textarea) { display: block; width: 100%; min-width: 0; min-height: 3.25rem; padding: .85rem 1rem; border: 1px solid #d8dce2; border-radius: .35rem; background: white; color: var(--ink); font: inherit; font-size: 1rem; line-height: 1.5; }
+.contact-field label > span { color: var(--red); }
 .contact-field :is(input, textarea)::placeholder { color: #80858f; opacity: 1; }
-.contact-field :is(input, select, textarea):focus-visible { border-color: var(--red); outline: 2px solid #e6002820; outline-offset: 2px; }
 .contact-field textarea { resize: vertical; min-height: 10rem; }
 .contact-message-label { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .contact-message-label > span { color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
@@ -531,3 +529,16 @@ main { flex: 1; }
   .service-photo img { aspect-ratio: 4 / 3; max-height: none; }
   .story-review { padding: 1.5rem; }
 }
+
+/* Blur the illustrative person while preserving the original portrait asset. */
+.hero-portrait img { filter: blur(14px); }
+
+/* Library controls inherit the portfolio typography and red accent. */
+.contact-controls.radix-themes { --default-font-family: inherit; --accent-9: var(--red); --accent-10: #b70026; min-height: 0; background: transparent; }
+.contact-controls .rt-TextFieldRoot, .contact-controls .rt-TextAreaRoot { width: 100%; }
+.contact-controls .rt-TextFieldRoot, .contact-controls .contact-select { min-height: 3.25rem; }
+.contact-controls .rt-TextFieldInput { min-width: 0; font: inherit; }
+.contact-controls .rt-TextAreaInput { font: inherit; min-height: 10rem; }
+.contact-controls .contact-select { width: 100%; justify-content: space-between; font: inherit; }
+.contact-select-menu { max-width: calc(100vw - 2rem); }
+.contact-select-menu .rt-SelectItem { white-space: normal; height: auto; min-height: var(--select-item-height); padding-block: .6rem; }
