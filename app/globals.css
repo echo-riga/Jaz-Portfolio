@@ -402,8 +402,10 @@ main { flex: 1; }
 .social-rail { position: fixed; left: clamp(.75rem, 2vw, 2rem); bottom: 2rem; z-index: 8; display: flex; flex-direction: column; align-items: center; gap: .4rem; }
 .social-rail a, .social-link-pending { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .4rem; color: var(--red); }
 .social-rail a { transition: background-color 160ms, transform 160ms; }
-.social-rail a:hover { background: #fff0f3; transform: translateY(-2px); }
-.social-link-pending { color: var(--muted); opacity: .65; }
+.social-rail a:hover { background: #f0f5ff; transform: translateY(-2px); }
+.social-rail [data-social="facebook"], .social-rail [data-social="messenger"] { color: #0866ff; }
+.social-rail [data-social="linkedin"] { color: #0a66c2; }
+.social-rail [data-social="email"] { color: #616671; }
 @media (min-width: 721px) and (max-width: 1200px) {
   .hero-inner.wrap { gap: 3rem; }
   .hero-copy h1 { font-size: clamp(3rem, 5.6vw, 4.5rem); }

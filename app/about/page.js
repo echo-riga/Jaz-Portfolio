@@ -10,10 +10,9 @@ export default function AboutPage() {
         <div className="about-overview">
           <div className="about-introduction">
             <h1 id="about-title">About Me</h1>
-            {advisorProfile.isSample && <p className="about-sample-note">Sample profile: figures, background, and recognition shown are for demonstration.</p>}
             <p className="about-profile-role"><span>Jasmin Jasmin · Financial advisor</span></p>
             <div className="about-copy">
-              <p>I help families, OFWs, and professionals understand their options and prepare for the people and goals that matter most.</p>
+              <p>As a financial advisor with Infinity Ace Summit Agency, a Pru Life UK agency, I help families, OFWs, and professionals understand their options and prepare for the people and goals that matter most.</p>
               <p>I start by asking who depends on you, what you want to protect, and what you can comfortably set aside. Then we review your existing coverage and talk through the terms and costs at your pace.</p>
             </div>
             <Link className="text-link" href="/contact">Let’s talk <span aria-hidden="true">↗</span></Link>
