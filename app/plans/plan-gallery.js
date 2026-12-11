@@ -31,7 +31,7 @@ export default function PlanGallery() {
                 <strong>{item.name}</strong>
                 <span className="plan-preview-description">{item.description}</span>
                 {item.sample && <span className="plan-sample-note">Illustrative budget · personal quote required</span>}
-                <span className="plan-preview-foot">View full details <span aria-hidden="true">↗</span></span>
+                <span className="plan-preview-foot">View full flyer <span aria-hidden="true">↗</span></span>
               </span>
             </button>
             <div className="plan-card-actions">
@@ -45,7 +45,7 @@ export default function PlanGallery() {
       <dialog className="plan-dialog" ref={dialog} aria-labelledby="plan-dialog-title" onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
         <div className="plan-dialog-content">
           <button className="plan-dialog-close" type="button" aria-label="Close plan overview" onClick={() => dialog.current.close()}>×</button>
-          <Image src={detail.image} alt={detail.alt} sizes="(max-width: 720px) 90vw, 700px" />
+          <Image src={detail.image} alt={detail.alt} unoptimized />
           <div className="plan-dialog-copy">
             <p className="eyebrow">{detail.category}</p>
             <h2 id="plan-dialog-title">{detail.name}</h2>

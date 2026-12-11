@@ -40,7 +40,7 @@ export default function Template({ children }) {
       });
     } else {
       // Fade existing content in place so sticky and 3D carousel geometry stays intact.
-      node.querySelectorAll('.section-layout, .carousel-heading, .carousel-window, .carousel-controls, .about-layout > h1, .about-overview, .contact-introduction, .contact-form, .services-heading, .service-feature:first-child, .stories-heading, .stories-grid').forEach(element => reveal(element));
+      node.querySelectorAll('.section-layout, .carousel-heading, .carousel-window, .carousel-controls, .about-layout > h1, .about-overview, .contact-introduction, .contact-form, .services-heading, .service-feature:first-child, .stories-heading, .stories-grid, .careers-opening').forEach(element => reveal(element));
     }
 
     // Only count an opening that actually completed, not an interrupted render.

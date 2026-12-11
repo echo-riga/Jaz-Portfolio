@@ -66,7 +66,7 @@ export default function ContactForm({ selectedPlan = '', inquiryTopic = '', plan
       </div>
       <div className="contact-form-footer">
         <Button size="3" className="button" type="submit" disabled={!contactEmail || !message.trim()}>Prepare email inquiry <span aria-hidden="true">↗</span></Button>
-        <p className="contact-form-note">{contactEmail ? 'Opens your email app with your message ready to review and send.' : 'This form is being set up. Please use the direct contact link for now.'}</p>
+        <p className="contact-form-note">{contactEmail ? 'Opens your email app with your message ready to review and send.' : inquiryTopic === 'Careers and mentorship' ? 'Message submission will be available once contact details are added.' : 'This form is being set up. Please use the direct contact link for now.'}</p>
       </div>
       {status && <p className="contact-form-status" role="status">{status}</p>}
     </form>

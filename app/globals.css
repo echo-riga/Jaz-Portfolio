@@ -162,16 +162,16 @@ main { flex: 1; }
   width: clamp(12rem, 24vw, 28rem);
   height: min(65vh, 40rem);
   transform: skewX(-16deg);
-  border-inline: 1px solid #e600280d;
-  background: linear-gradient(90deg, #e6002805, #e6002800);
+  border-inline: 1px solid #e6002824;
+  background: linear-gradient(90deg, #e6002817, #e6002804);
 }
 .page-entry > section::after {
   inset: auto auto 3rem -8vw;
   width: clamp(12rem, 24vw, 28rem);
   height: min(65vh, 40rem);
   transform: skewX(-16deg);
-  border-inline: 1px solid #e600280d;
-  background: linear-gradient(270deg, #e6002805, #e6002800);
+  border-inline: 1px solid #e6002824;
+  background: linear-gradient(270deg, #e6002817, #e6002804);
 }
 /* Vertical scrolling advances the horizontal carousel. */
 .scroll-story.band { display: block; padding: var(--header-height) 0 0; }
@@ -282,10 +282,10 @@ main { flex: 1; }
 .plans-carousel .carousel-window { padding-block: 1rem 2rem; }
 .plan-preview { width: 100%; background: white; color: var(--ink); text-align: left; }
 .plan-preview-brand { display: flex; align-items: center; justify-content: space-between; padding: .6rem 1.25rem; background: var(--red); color: white; font-size: .625rem; font-weight: 750; letter-spacing: .14em; }
-.plan-preview img { display: block; width: 100%; height: 8rem; object-fit: cover; }
-.plan-preview-body { display: flex; flex-direction: column; padding: 1.25rem 1.25rem 0; min-height: 14rem; }
+.plan-preview img { display: block; width: 100%; height: clamp(10rem, 28svh, 18rem); object-fit: contain; background: white; }
+.plan-preview-body { display: flex; flex-direction: column; padding: 1rem 1.25rem 0; }
 .plan-preview .eyebrow { font-size: .6875rem; }
-.plan-preview strong { margin-top: .65rem; min-height: 3.5rem; font-size: 1.5rem; font-weight: 750; letter-spacing: -.035em; line-height: 1.2; }
+.plan-preview strong { margin-top: .5rem; font-size: 1.125rem; font-weight: 750; letter-spacing: -.025em; line-height: 1.25; }
 .plan-preview-description { margin-top: .7rem; color: var(--muted); font-size: .9375rem; line-height: 1.55; }
 .plan-sample-note { display: block; margin-top: .6rem; color: var(--deep-red); font-size: .75rem; line-height: 1.45; }
 .plan-preview-foot { display: flex; justify-content: space-between; margin-top: auto; padding-block: 1rem; font-size: .8125rem; font-weight: 650; }
@@ -296,7 +296,7 @@ main { flex: 1; }
 .plan-dialog { width: min(90vw, 46rem); max-height: 90dvh; padding: 0; border: 1px solid var(--line); border-radius: 1rem; color: var(--ink); background: white; }
 .plan-dialog::backdrop { background: #171c29aa; backdrop-filter: blur(6px); }
 .plan-dialog-content { position: relative; }
-.plan-dialog-content > img { width: 100%; max-height: 14rem; object-fit: cover; display: block; }
+.plan-dialog-content > img { width: 100%; height: auto; object-fit: contain; display: block; background: white; }
 .plan-dialog-close { position: absolute; top: 1rem; right: 1rem; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 50%; background: white; color: var(--ink); font-size: 1.5rem; cursor: pointer; }
 .plan-dialog-copy { padding: clamp(1.25rem, 4vw, 2.5rem); }
 .plan-dialog-copy h2 { margin-block: .75rem 1rem; font-size: clamp(1.8rem, 4vw, 2.5rem); }
@@ -321,8 +321,8 @@ main { flex: 1; }
 @media (max-width: 720px) {
   .plans-carousel .carousel-heading h1 { font-size: 2rem; }
   .plans-carousel .carousel-track { width: 80vw; }
-  .plans-carousel .plan-preview img { height: 6rem; }
-  .plan-preview strong { font-size: 1.35rem; }
+  .plans-carousel .plan-preview img { height: clamp(10rem, 26svh, 16rem); }
+  .plan-preview strong { font-size: 1.0625rem; }
   .plan-dialog { width: calc(100vw - 2rem); }
 }
 @media (prefers-reduced-motion: reduce), (max-height: 650px) {
@@ -542,3 +542,27 @@ main { flex: 1; }
 .contact-controls .contact-select { width: 100%; justify-content: space-between; font: inherit; }
 .contact-select-menu { max-width: calc(100vw - 2rem); }
 .contact-select-menu .rt-SelectItem { white-space: normal; height: auto; min-height: var(--select-item-height); padding-block: .6rem; }
+/* Careers: a personal invitation and an open, readable conversation outline. */
+.careers-page.band { display: block; }
+.careers-layout { display: grid; gap: clamp(4rem, 8vw, 7rem); }
+.careers-opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(3rem, 7vw, 7rem); min-height: calc(100svh - var(--header-height) - 2 * var(--page-space)); }
+.careers-opening > h1 { max-width: 43rem; }
+.careers-introduction { max-width: 37rem; }
+.careers-introduction h2 { font-size: clamp(1.6rem, 2.5vw, 2.4rem); line-height: 1.3; margin-bottom: 1.5rem; }
+.careers-introduction p { color: var(--muted); }
+.careers-introduction p + p { margin-top: 1.25rem; }
+.careers-introduction .button { gap: 1rem; margin-top: 2rem; border-radius: .25rem; }
+.career-conversation { padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); }
+.career-conversation > h2 { font-size: clamp(1.75rem, 3vw, 2.65rem); }
+.career-topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); margin-top: 3rem; }
+.career-topics h3 { font-size: 1.25rem; margin-bottom: 1rem; }
+.career-topics p { color: var(--muted); font-size: 1.0625rem; line-height: 1.75; }
+.career-conversation > .text-link { margin-top: 3rem; font-size: 1.0625rem; }
+@media (max-width: 960px) {
+  .careers-opening { grid-template-columns: minmax(0, 1fr); min-height: auto; }
+  .careers-introduction { max-width: 44rem; }
+}
+@media (max-width: 720px) {
+  .career-topics { grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 2rem; }
+  .careers-introduction .button { font-size: .9375rem; }
+}
