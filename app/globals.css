@@ -98,7 +98,7 @@ h3 { font-size: 1.5rem; line-height: 1.35; }
 .story-label + h3 { margin-top: .4rem; }
 .contact { background: var(--paper); }
 
-@media (max-width: 1280px) {
+@media (max-width: 1440px) {
   .menu-toggle {
     display: inline-flex;
     align-items: center;
@@ -140,8 +140,8 @@ h3 { font-size: 1.5rem; line-height: 1.35; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .header { --nav-transition: 0ms; }
+  html:not([data-motion="full"]) { scroll-behavior: auto; }
+  html:not([data-motion="full"]) .header { --nav-transition: 0ms; }
 }
 body { min-height: 100svh; display: flex; flex-direction: column; }
 main { flex: 1; }
@@ -258,7 +258,7 @@ main { flex: 1; }
   .carousel-hint { display: none; }
   .carousel-pagination { gap: .25rem; }
 }
-@media (prefers-reduced-motion: reduce), (max-height: 650px) {
+@media (max-height: 650px) {
   .carousel-sticky { position: static; }
   .carousel-track { display: grid; gap: 3rem; width: min(100% - 3rem, 70rem); perspective: none; transform-style: flat; }
   .carousel-slide { grid-area: auto; transform: none; opacity: 1; filter: none; will-change: auto; }
@@ -342,7 +342,7 @@ main { flex: 1; }
   .plan-preview strong { font-size: 1.0625rem; }
   .plan-dialog { width: calc(100vw - 2rem); }
 }
-@media (prefers-reduced-motion: reduce), (max-height: 650px) {
+@media (max-height: 650px) {
   .plans-carousel .carousel-track { width: min(100% - 3rem, 30rem); }
 }
 /* About: open spacing and a consistent editorial reading grid. */
@@ -422,7 +422,7 @@ main { flex: 1; }
   .hero-portrait { width: min(100%, 25rem); justify-self: start; }
   .hero-portrait img { height: auto; max-height: none; object-fit: contain; }
 }
-@media (prefers-reduced-motion: reduce) { .social-rail a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion="full"]) .social-rail a { transition: none; } }
 @media print { .social-rail { display: none; } }
 
 /* Keep the insurer prominent alongside the advisor's identity. */
@@ -483,7 +483,7 @@ body:has(.plans-page) .social-rail { bottom: calc(6rem + env(safe-area-inset-bot
   .carousel-controls .carousel-dots button { height: 1.5rem; }
   .carousel-controls .carousel-arrow { flex-shrink: 0; }
 }
-@media (prefers-reduced-motion: reduce), (max-height: 650px) {
+@media (max-height: 650px) {
   .carousel-controls.wrap { display: none; }
   .carousel-sticky, .plans-carousel .carousel-sticky { padding-bottom: 1.5rem; }
 }
@@ -637,4 +637,17 @@ html:has(.plans-page), body:has(.plans-page) { overflow: hidden; }
   .career-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
   .career-gallery-grid button > span { padding: .7rem; font-size: .8125rem; }
   .career-footer { flex-direction: column; align-items: start; }
+}
+
+/* A visitor's saved motion setting takes precedence over the device default. */
+.motion-toggle { display: inline-flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: .4rem; background: transparent; color: var(--muted); font-size: .8125rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.motion-toggle > span { min-width: 1.8rem; color: inherit; font-size: .75rem; }
+.motion-toggle[aria-pressed="true"] { border-color: var(--red); color: var(--red); background: #fff3f5; }
+.header[data-scrolled="true"] .motion-toggle { border-color: #ffffff80; color: white; }
+.header[data-scrolled="true"] .motion-toggle[aria-pressed="true"] { background: #ffffff20; }
+html[data-motion="reduce"] { scroll-behavior: auto; }
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html[data-motion="reduce"] .social-rail a:hover { transform: none; }
+@media (max-width: 1440px) {
+  .nav .motion-toggle { margin-top: .5rem; justify-self: start; }
 }

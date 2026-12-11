@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import MotionToggle from './motion-toggle';
 
 const links = [
   ['/', 'Home'],
@@ -62,6 +63,7 @@ export default function Navigation() {
               {label}
             </Link>
           ))}
+          <MotionToggle />
         </nav>
       </div>
     </header>

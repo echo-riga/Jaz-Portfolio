@@ -1,6 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef } from 'react';
+import { motionChangeEvent, reducedMotion } from './motion-preference';
 
 // Resets on a full reload, but survives client-side page navigation.
 let homeRevealPlayed = false;
@@ -10,8 +11,7 @@ export default function Template({ children }) {
 
   useLayoutEffect(() => {
     const node = page.current;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motion.matches || typeof node.animate !== 'function') return;
+    if (reducedMotion() || typeof node.animate !== 'function') return;
 
     const home = node.querySelector('.hero');
     const animations = [];
@@ -110,12 +110,12 @@ export default function Template({ children }) {
       pendingReveals.clear();
       animations.forEach(animation => animation.cancel());
     }
-    motion.addEventListener('change', stop);
+    window.addEventListener(motionChangeEvent, stop);
     return () => {
       disposed = true;
       stop();
       node.removeEventListener('focusin', onFocus);
-      motion.removeEventListener('change', stop);
+      window.removeEventListener(motionChangeEvent, stop);
     };
   }, []);
 

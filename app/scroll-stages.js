@@ -1,6 +1,7 @@
 ﻿'use client';
 
 import { Children, useLayoutEffect, useRef, useState } from 'react';
+import { motionChangeEvent, reducedMotion } from './motion-preference';
 
 function smoothStep(value) {
   const t = Math.max(0, Math.min(1, value));
@@ -34,7 +35,6 @@ export default function ScrollStages({ intro, children, label, className = '', r
     activeRef.current = 0;
     setActive(0);
     const node = container.current;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const compact = window.matchMedia('(max-height: 650px)');
     const cards = [...track.current.querySelectorAll('.carousel-slide')];
     let frame = 0;
@@ -79,6 +79,12 @@ export default function ScrollStages({ intro, children, label, className = '', r
       moving = true;
       // Stop any page-scroll momentum before the carousel claims a gesture.
       window.dispatchEvent(new Event('carousel-navigation'));
+      if (reducedMotion()) {
+        position = destination;
+        moving = false;
+        paint();
+        return;
+      }
       function animate(time) {
         const progress = Math.min(1, Math.max(0, (time - started) / 620));
         position = from + (destination - from) * smoothStep(progress);
@@ -160,7 +166,7 @@ export default function ScrollStages({ intro, children, label, className = '', r
     }
 
     function measure() {
-      staticMode = motion.matches || compact.matches;
+      staticMode = compact.matches;
       setIsStatic(staticMode);
       node.style.removeProperty('height');
       cancelAnimationFrame(frame);
@@ -182,7 +188,7 @@ export default function ScrollStages({ intro, children, label, className = '', r
     node.addEventListener('touchcancel', onTouchCancel);
     node.addEventListener('keydown', onKeyDown);
     window.addEventListener('resize', measure);
-    motion.addEventListener('change', measure);
+    window.addEventListener(motionChangeEvent, measure);
     compact.addEventListener('change', measure);
     return () => {
       cancelAnimationFrame(frame);
@@ -195,7 +201,7 @@ export default function ScrollStages({ intro, children, label, className = '', r
       node.removeEventListener('touchcancel', onTouchCancel);
       node.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('resize', measure);
-      motion.removeEventListener('change', measure);
+      window.removeEventListener(motionChangeEvent, measure);
       compact.removeEventListener('change', measure);
     };
   }, [slides.length, resetKey]);

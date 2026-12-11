@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { motionChangeEvent, reducedMotion } from './motion-preference';
 
 export default function SmoothScroll() {
   const pathname = usePathname();
@@ -9,7 +10,6 @@ export default function SmoothScroll() {
   useEffect(() => {
     // Plans owns scroll gestures; never turn a boundary gesture into page movement.
     if (pathname === '/plans') return;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
     let target = window.scrollY;
     let previousTime = 0;
@@ -42,7 +42,7 @@ export default function SmoothScroll() {
     }
 
     function onWheel(event) {
-      if (motion.matches || event.defaultPrevented || !event.cancelable ||
+      if (reducedMotion() || event.defaultPrevented || !event.cancelable ||
           event.ctrlKey || event.metaKey || event.shiftKey ||
           Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
 
@@ -82,7 +82,7 @@ export default function SmoothScroll() {
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('resize', stop);
     window.addEventListener('carousel-navigation', stop);
-    motion.addEventListener('change', stop);
+    window.addEventListener(motionChangeEvent, stop);
     return () => {
       stop();
       window.removeEventListener('wheel', onWheel);
@@ -92,7 +92,7 @@ export default function SmoothScroll() {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('resize', stop);
       window.removeEventListener('carousel-navigation', stop);
-      motion.removeEventListener('change', stop);
+      window.removeEventListener(motionChangeEvent, stop);
     };
   }, [pathname]);
 
