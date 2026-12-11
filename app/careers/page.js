@@ -1,7 +1,7 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import CareerGallery from './career-gallery';
 
-export const metadata = { title: 'Careers and Mentorship | Isabel Reyes' };
+export const metadata = { title: 'Careers and Mentorship | Jasmin Jasmin' };
 
 const benefits = [
   'Performance-based income',

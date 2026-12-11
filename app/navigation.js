@@ -45,7 +45,7 @@ export default function Navigation() {
       onKeyDown={closeOnEscape}
     >
       <div className="wrap header-inner">
-        <Link className="wordmark" href="/" onClick={() => setMenuOpen(false)}><span>Isabel Reyes</span></Link>
+        <Link className="wordmark" href="/" onClick={() => setMenuOpen(false)}><span>Jasmin Jasmin</span></Link>
         <button
           className="menu-toggle"
           type="button"

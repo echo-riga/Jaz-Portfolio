@@ -1,4 +1,4 @@
-export const metadata = { title: 'Client Stories | Isabel Reyes' };
+export const metadata = { title: 'Client Stories | Jasmin Jasmin' };
 
 const reviews = [
   { name: 'Mara L.', initials: 'ML', topic: 'Family protection', comment: 'With our first child on the way, I wanted to know which bills my salary covered. Writing them down together made our next steps clearer.' },

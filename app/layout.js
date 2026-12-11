@@ -5,8 +5,8 @@ import '@radix-ui/themes/styles.css';
 import './globals.css';
 
 export const metadata = {
-  title: 'Isabel Reyes | Financial Advisor',
-  description: 'A sample financial advisor portfolio for Isabel Reyes, with insurance and financial planning information.',
+  title: 'Jasmin Jasmin | Financial Advisor',
+  description: 'A sample financial advisor portfolio for Jasmin Jasmin, with insurance and financial planning information.',
 };
 
 export const viewport = {

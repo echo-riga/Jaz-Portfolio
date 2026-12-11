@@ -1,7 +1,7 @@
 import { plans } from '../plans/plan-data';
 import ContactForm from './contact-form';
 
-export const metadata = { title: 'Get in Touch | Isabel Reyes' };
+export const metadata = { title: 'Get in Touch | Jasmin Jasmin' };
 
 export default async function ContactPage({ searchParams }) {
   const query = await searchParams;

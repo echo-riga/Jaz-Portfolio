@@ -4,7 +4,7 @@ import family from '../../assets/family.jpg';
 import health from '../../assets/health.jpg';
 import education from '../../assets/education.jpg';
 
-export const metadata = { title: 'My Services | Isabel Reyes' };
+export const metadata = { title: 'My Services | Jasmin Jasmin' };
 
 const services = [
   {

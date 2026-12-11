@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { advisorProfile } from './profile';
 
-export const metadata = { title: 'About Me | Isabel Reyes' };
+export const metadata = { title: 'About Me | Jasmin Jasmin' };
 
 export default function AboutPage() {
   return (
@@ -11,7 +11,7 @@ export default function AboutPage() {
           <div className="about-introduction">
             <h1 id="about-title">About Me</h1>
             {advisorProfile.isSample && <p className="about-sample-note">Sample profile: figures, background, and recognition shown are for demonstration.</p>}
-            <p className="about-profile-role"><span>Isabel Reyes · Financial advisor</span></p>
+            <p className="about-profile-role"><span>Jasmin Jasmin · Financial advisor</span></p>
             <div className="about-copy">
               <p>I help families, OFWs, and professionals understand their options and prepare for the people and goals that matter most.</p>
               <p>I start by asking who depends on you, what you want to protect, and what you can comfortably set aside. Then we review your existing coverage and talk through the terms and costs at your pace.</p>

@@ -9,7 +9,7 @@ export default function HomePage() {
       <div className="wrap hero-inner">
         <div className="hero-copy">
           <p className="hero-greeting">Hi, I’m</p>
-          <h1 id="hero-title">Isabel Reyes</h1>
+          <h1 id="hero-title">Jasmin Jasmin</h1>
           <p className="role"><span>Financial advisor</span></p>
           <p className="intro">
             I help Filipino families understand <BrandName /> insurance and plan for the people who depend on them.

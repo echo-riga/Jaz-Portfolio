@@ -1,6 +1,6 @@
-﻿import PlanGallery from './plan-gallery';
+import PlanGallery from './plan-gallery';
 
-export const metadata = { title: 'Plans and Solutions | Isabel Reyes' };
+export const metadata = { title: 'Plans and Solutions | Jasmin Jasmin' };
 
 export default function PlansPage() {
   return (
