@@ -75,7 +75,7 @@ export default function Template({ children }) {
         pendingReveals.set(trigger, pending);
         revealObserver.observe(trigger);
       });
-      node.querySelectorAll('.about-introduction, .about-milestones, .about-quote, .about-section, .story-review, .careers-introduction, .career-conversation, .career-requirements > section, .career-gallery, .career-footer, .contact-introduction, .contact-form').forEach((element, index) => {
+      node.querySelectorAll('.about-introduction, .about-milestones, .about-quote, .about-section, .story-review, .careers-introduction, .career-conversation, .career-requirements > section, .career-gallery, .contact-introduction, .contact-form').forEach((element, index) => {
         const animation = element.animate([
           { opacity: 0, transform: `translateX(${index % 2 === 0 ? 32 : -32}px)` },
           { opacity: 1, transform: 'translateX(0)' },

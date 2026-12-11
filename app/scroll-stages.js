@@ -35,7 +35,6 @@ export default function ScrollStages({ intro, children, label, className = '', r
     activeRef.current = 0;
     setActive(0);
     const node = container.current;
-    const compact = window.matchMedia('(max-height: 650px)');
     const cards = [...track.current.querySelectorAll('.carousel-slide')];
     let frame = 0;
     let staticMode = true;
@@ -102,7 +101,7 @@ export default function ScrollStages({ intro, children, label, className = '', r
       for (const element of event.composedPath()) {
         if (element === node) break;
         if (!(element instanceof HTMLElement)) continue;
-        if (element.matches('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return true;
+        if (element.matches('.plan-categories, input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return true;
         if (/(auto|scroll)/.test(getComputedStyle(element).overflowY) && element.scrollHeight > element.clientHeight) return true;
       }
       return false;
@@ -166,7 +165,7 @@ export default function ScrollStages({ intro, children, label, className = '', r
     }
 
     function measure() {
-      staticMode = compact.matches;
+      staticMode = false;
       setIsStatic(staticMode);
       node.style.removeProperty('height');
       cancelAnimationFrame(frame);
@@ -189,7 +188,6 @@ export default function ScrollStages({ intro, children, label, className = '', r
     node.addEventListener('keydown', onKeyDown);
     window.addEventListener('resize', measure);
     window.addEventListener(motionChangeEvent, measure);
-    compact.addEventListener('change', measure);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
@@ -202,7 +200,6 @@ export default function ScrollStages({ intro, children, label, className = '', r
       node.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('resize', measure);
       window.removeEventListener(motionChangeEvent, measure);
-      compact.removeEventListener('change', measure);
     };
   }, [slides.length, resetKey]);
 
