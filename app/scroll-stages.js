@@ -20,7 +20,7 @@ function cardPresentation(offset) {
   };
 }
 
-export default function ScrollStages({ intro, children, label, className = '' }) {
+export default function ScrollStages({ intro, children, label, className = '', resetKey }) {
   const container = useRef(null);
   const viewport = useRef(null);
   const track = useRef(null);
@@ -31,6 +31,8 @@ export default function ScrollStages({ intro, children, label, className = '' })
   const navigate = useRef(() => {});
 
   useLayoutEffect(() => {
+    activeRef.current = 0;
+    setActive(0);
     const node = container.current;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const compact = window.matchMedia('(max-height: 650px)');
@@ -114,8 +116,8 @@ export default function ScrollStages({ intro, children, label, className = '' })
         return;
       }
       const next = activeRef.current + direction;
-      if (next < 0 || next >= slides.length) return;
       event.preventDefault();
+      if (next < 0 || next >= slides.length) return;
       goTo(next);
     }
 
@@ -132,8 +134,8 @@ export default function ScrollStages({ intro, children, label, className = '' })
       if (Math.abs(distance) < 12) return;
       const direction = Math.sign(distance);
       const next = activeRef.current + direction;
-      if (!moving && (next < 0 || next >= slides.length)) return;
       if (event.cancelable) event.preventDefault();
+      if (!moving && (next < 0 || next >= slides.length)) return;
       touch.direction = direction;
     }
 
@@ -152,8 +154,8 @@ export default function ScrollStages({ intro, children, label, className = '' })
         : ['ArrowUp', 'ArrowLeft', 'PageUp'].includes(event.key) ? -1 : 0;
       if (!direction) return;
       const next = activeRef.current + direction;
-      if (!moving && (next < 0 || next >= slides.length)) return;
       event.preventDefault();
+      if (!moving && (next < 0 || next >= slides.length)) return;
       if (!moving && !event.repeat) goTo(next);
     }
 
@@ -196,7 +198,7 @@ export default function ScrollStages({ intro, children, label, className = '' })
       motion.removeEventListener('change', measure);
       compact.removeEventListener('change', measure);
     };
-  }, [slides.length]);
+  }, [slides.length, resetKey]);
 
   function goTo(index) {
     navigate.current(index);
@@ -221,11 +223,9 @@ export default function ScrollStages({ intro, children, label, className = '' })
           <div className="carousel-pagination">
             <button type="button" className="carousel-arrow" aria-label="Previous slide" disabled={active === 0} onClick={() => goTo(active - 1)}>←</button>
             <div className="carousel-dots" aria-label="Choose a slide">
-              {slides.map((slide, index) => {
-                const show = slides.length <= 7 || index === 0 || index === slides.length - 1 || Math.abs(index - active) <= 1;
-                if (!show) return null;
-                return <button type="button" key={slide.key ?? index} aria-label={`Go to slide ${index + 1}`} aria-current={active === index ? 'step' : undefined} onClick={() => goTo(index)} />;
-              })}
+              {slides.map((slide, index) => (
+                <button type="button" key={slide.key ?? index} aria-label={`Go to slide ${index + 1}`} aria-current={active === index ? 'step' : undefined} onClick={() => goTo(index)} />
+              ))}
             </div>
             <button type="button" className="carousel-arrow" aria-label="Next slide" disabled={active === slides.length - 1} onClick={() => goTo(active + 1)}>→</button>
           </div>

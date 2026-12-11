@@ -7,6 +7,8 @@ export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
+    // Plans owns scroll gestures; never turn a boundary gesture into page movement.
+    if (pathname === '/plans') return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
     let target = window.scrollY;

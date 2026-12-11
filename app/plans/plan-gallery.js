@@ -3,13 +3,15 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
-import { plans } from './plan-data';
+import { plans, planCategories } from './plan-data';
 import ScrollStages from '../scroll-stages';
 
 export default function PlanGallery() {
   const [viewed, setViewed] = useState(0);
+  const [category, setCategory] = useState('all');
   const dialog = useRef(null);
   const detail = plans[viewed];
+  const visiblePlans = category === 'all' ? plans : plans.filter(plan => plan.group === category);
 
   function openPlan(index) {
     setViewed(index);
@@ -18,19 +20,28 @@ export default function PlanGallery() {
 
   return (
     <>
-      <ScrollStages className="plans-carousel" label="Plans and solutions" intro={
-        <header><h1 id="plans-title">Plans and Solutions</h1></header>
+      <ScrollStages resetKey={category} className="plans-carousel" label="Plans and solutions" intro={
+        <header>
+          <h1 id="plans-title">Plans and Solutions</h1>
+          <div className="plan-categories" role="group" aria-label="Filter plans by category">
+            {planCategories.map(option => (
+              <button key={option.id} type="button" aria-pressed={category === option.id} onClick={() => setCategory(option.id)}>
+                {option.label}
+                <span>{option.id === 'all' ? plans.length : plans.filter(plan => plan.group === option.id).length}</span>
+              </button>
+            ))}
+          </div>
+        </header>
       }>
-        {plans.map((item, index) => (
+        {visiblePlans.map(item => (
           <article key={item.name} className="plan-preview" aria-label={item.name}>
-            <button type="button" className="plan-preview-open" aria-label={`View ${item.name} overview`} onClick={() => openPlan(index)}>
-              <span className="plan-preview-brand">{item.sample ? 'SAMPLE PACKAGE' : 'PLAN OVERVIEW'} <span>{String(index + 1).padStart(2, '0')}</span></span>
+            <button type="button" className="plan-preview-open" aria-label={`View ${item.name} overview`} onClick={() => openPlan(plans.indexOf(item))}>
+              <span className="plan-preview-brand">{item.sample ? 'SAMPLE PACKAGE' : 'PLAN OVERVIEW'} <span>{String(plans.indexOf(item) + 1).padStart(2, '0')}</span></span>
               <Image src={item.image} alt={item.alt} sizes="(max-width: 720px) 80vw, 384px" />
               <span className="plan-preview-body">
                 <span className="eyebrow">{item.category}</span>
                 <strong>{item.name}</strong>
                 <span className="plan-preview-description">{item.description}</span>
-                {item.sample && <span className="plan-sample-note">Illustrative budget · personal quote required</span>}
                 <span className="plan-preview-foot">View full flyer <span aria-hidden="true">↗</span></span>
               </span>
             </button>
