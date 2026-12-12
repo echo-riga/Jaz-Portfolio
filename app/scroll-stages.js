@@ -27,13 +27,17 @@ export default function ScrollStages({ intro, children, label, className = '', r
   const track = useRef(null);
   const slides = Children.toArray(children);
   const [active, setActive] = useState(0);
+  const [destination, setDestination] = useState(0);
   const [isStatic, setIsStatic] = useState(true);
   const activeRef = useRef(0);
+  const destinationRef = useRef(0);
   const navigate = useRef(() => {});
 
   useLayoutEffect(() => {
     activeRef.current = 0;
     setActive(0);
+    destinationRef.current = 0;
+    setDestination(0);
     const node = container.current;
     const cards = [...track.current.querySelectorAll('.carousel-slide')];
     let frame = 0;
@@ -72,9 +76,12 @@ export default function ScrollStages({ intro, children, label, className = '', r
       if (staticMode) return;
       const destination = Math.max(0, Math.min(slides.length - 1, index));
       if (!moving && destination === position) return;
+      destinationRef.current = destination;
+      setDestination(destination);
       cancelAnimationFrame(frame);
       const from = position;
       const started = performance.now();
+      const duration = window.matchMedia('(max-width: 720px), (max-width: 1024px) and (max-height: 550px) and (pointer: coarse)').matches ? 220 : 620;
       moving = true;
       // Stop any page-scroll momentum before the carousel claims a gesture.
       window.dispatchEvent(new Event('carousel-navigation'));
@@ -85,7 +92,7 @@ export default function ScrollStages({ intro, children, label, className = '', r
         return;
       }
       function animate(time) {
-        const progress = Math.min(1, Math.max(0, (time - started) / 620));
+        const progress = Math.min(1, Math.max(0, (time - started) / duration));
         position = from + (destination - from) * smoothStep(progress);
         paint();
         if (progress < 1) frame = requestAnimationFrame(animate);
@@ -172,6 +179,8 @@ export default function ScrollStages({ intro, children, label, className = '', r
       frame = 0;
       moving = false;
       position = activeRef.current;
+      destinationRef.current = activeRef.current;
+      setDestination(activeRef.current);
       lastWheelAt = -Infinity;
       paint();
     }
@@ -205,6 +214,11 @@ export default function ScrollStages({ intro, children, label, className = '', r
 
   function goTo(index) {
     navigate.current(index);
+  }
+
+  function step(direction) {
+    // Count every arrow tap, including taps made before the current slide arrives.
+    navigate.current(destinationRef.current + direction);
   }
 
   function sideDirection(event) {
@@ -248,15 +262,14 @@ export default function ScrollStages({ intro, children, label, className = '', r
           </div>
         </div>
         <div className="wrap carousel-controls">
-          <p className="carousel-hint">Scroll to switch cards <span aria-hidden="true">↕</span></p>
           <div className="carousel-pagination">
-            <button type="button" className="carousel-arrow" aria-label="Previous slide" disabled={active === 0} onClick={() => goTo(active - 1)}>←</button>
+            <button type="button" className="carousel-arrow" aria-label="Previous slide" disabled={destination === 0} onClick={() => step(-1)}>←</button>
             <div className="carousel-dots" aria-label="Choose a slide">
               {slides.map((slide, index) => (
                 <button type="button" key={slide.key ?? index} aria-label={`Go to slide ${index + 1}`} aria-current={active === index ? 'step' : undefined} onClick={() => goTo(index)} />
               ))}
             </div>
-            <button type="button" className="carousel-arrow" aria-label="Next slide" disabled={active === slides.length - 1} onClick={() => goTo(active + 1)}>→</button>
+            <button type="button" className="carousel-arrow" aria-label="Next slide" disabled={destination === slides.length - 1} onClick={() => step(1)}>→</button>
           </div>
           <p className="carousel-count" aria-live="polite" aria-atomic="true">Viewing {String(active + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</p>
         </div>
